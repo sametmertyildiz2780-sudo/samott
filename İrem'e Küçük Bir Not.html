@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İrem'e Küçük Bir Not</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-color: #f6f2eb;
+      background-image: radial-gradient(#e5dfd3 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #3a3530;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fffdf9;
+      border: 1px solid #e6dfd5;
+      border-radius: 14px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(58, 53, 48, 0.06);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9b8f82;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: normal;
+      line-height: 1.4;
+      margin-bottom: 24px;
+      color: #2f2a26;
+    }
+
+    .open-btn {
+      background-color: #8c7a6b;
+      color: #fffdf9;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.15s ease;
+    }
+
+    .open-btn:hover {
+      background-color: #746457;
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    .letter-text {
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.85;
+      color: #46403a;
+    }
+
+    .letter-text p {
+      margin-bottom: 16px;
+    }
+
+    .salutation {
+      font-size: 20px;
+      color: #2f2a26;
+      margin-bottom: 18px;
+    }
+
+    .question {
+      font-style: italic;
+      color: #2f2a26;
+      text-align: center;
+      font-size: 18px;
+      margin-top: 22px;
+      margin-bottom: 22px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background-color: #dcd3c7;
+      margin: 22px auto;
+    }
+
+    .closing {
+      text-align: center;
+      font-size: 14px;
+      color: #7d7369;
+    }
+
+    .signature {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 16px;
+      color: #3a3530;
+    }
+  </style>
+</head>
+<body>
+  <!-- Açılış Kartı -->
+  <div class="card" id="cover">
+    <div class="eyebrow">Küçük Bir Not</div>
+    <h1>İrem, sana küçük bir notum var.</h1>
+    <button class="open-btn" onclick="openNote()">Notu Aç</button>
+  </div>
+
+  <!-- Mektup Kartı -->
+  <div class="card hidden" id="letter">
+    <div class="letter-text">
+      <p class="salutation">Sevgili İrem,</p>
+      <p>
+        Sana bunu yüz yüze söylemek isterdim ama duygularımı sade bir şekilde
+        yazıp paylaşmak istedim. Seninle konuşmak, vakit geçirmek benim için
+        gerçekten çok değerli.
+      </p>
+      <p class="question">Bana bir şans verir misin?</p>
+    </div>
+
+    <div class="divider"></div>
+    <p class="closing">Sadece bilmeni istedim.</p>
+    <p class="signature">— Samet</p>
+  </div>
+
+  <script>
+    /**
+     * Açılış kartını gizleyip mektup kartını gösterir.
+     */
+    function openNote() {
+      document.getElementById("cover").classList.add("hidden");
+      document.getElementById("letter").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
